@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Jugadores</title>
+</head>
+<body>
+
+<h1>Lista jugadores R. Madrid</h1>
+<button id="boton">Cargar lista jugadores</button>
+
+<ol id="lista-jugadores"></ol>
+
+<script>
+document.getElementById("boton").addEventListener("click", cargarLista);
+
+function cargarLista() {
+
+    let lista = document.getElementById("lista-jugadores");
+    lista.innerHTML = "";
+
+    fetch("jugadores.json")
+        .then(response => response.json())
+        .then(jugadores => {
+
+            
+            for (let i = 0; i < jugadores.length; i++) {
+
+                let nuevoLi = document.createElement("li");
+                nuevoLi.innerHTML = jugadores[i].nombre;
+                nuevoLi.style.color = "purple";
+
+                lista.appendChild(nuevoLi);
+            }
+
+        })
+        .catch(error => {
+            lista.innerHTML = "<li>Error al cargar jugadores</li>";
+        });
+}
+</script>
+
+</body>
+</html>
